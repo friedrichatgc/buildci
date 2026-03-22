@@ -7,5 +7,4 @@ jobs:
     runs-on: windows-2022
     steps:
       - name: "Docker: pull image"
-        if: ${{!fromJson(steps.whatToDo.outputs.data).skip}}
         run: docker image pull mcr.microsoft.com/windows/nanoserver:ltsc2019

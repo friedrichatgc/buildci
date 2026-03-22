@@ -1,18 +1,11 @@
 name: test
 on:
   push:
-env:
-  MSYS2INSTALLERURI: "https://www.mbsim-env.de/base/fileDownloadFromDBMedia/msys2mbsimenv-downloads"
 jobs:
-  buildmsys2ucrt64Image:
-    name: "Bulid MSYS2 Docker Image"
+  test:
+    name: "Test"
     runs-on: windows-2022
     steps:
-      - name: "Checkout"
-        uses: actions/checkout@v4
-      - name: "Docker build"
-        run: >
-          docker build
-          --build-arg=MSYS2INSTALLERURI="${{env.MSYS2INSTALLERURI}}"
-          --isolation=hyperv --memory=15g
-          -f Dockerfile .
+      - name: "Docker: pull image"
+        if: ${{!fromJson(steps.whatToDo.outputs.data).skip}}
+        run: docker image pull mcr.microsoft.com/windows/nanoserver:ltsc2019

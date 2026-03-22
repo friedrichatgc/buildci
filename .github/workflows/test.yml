@@ -8,3 +8,13 @@ jobs:
     steps:
       - name: "Docker: pull image"
         run: docker image pull mcr.microsoft.com/windows/nanoserver:ltsc2019
+      - name: "Sleep"
+        run: timeout 10
+      - name: "Docker: pull image"
+        run: docker image pull mcr.microsoft.com/windows/nanoserver:ltsc2019
+      - name: "Sleep"
+        run: timeout 10
+      - name: "Docker: pull image"
+        run: docker image pull mcr.microsoft.com/windows/nanoserver:ltsc2019
+      - name: "Sleep"
+        run: timeout 10

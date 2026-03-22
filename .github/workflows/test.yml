@@ -8,19 +8,19 @@ jobs:
     steps:
       - name: "Docker: pull image"
         if: ${{always()}}
-        run: docker image pull mcr.microsoft.com/windows/nanoserver:ltsc2019
+        run: docker image ls
       - name: "Sleep"
         if: ${{always()}}
         run: Start-Sleep -Seconds 10
       - name: "Docker: pull image"
         if: ${{always()}}
-        run: docker image pull mcr.microsoft.com/windows/nanoserver:ltsc2019
+        run: docker image ls
       - name: "Sleep"
         if: ${{always()}}
         run: Start-Sleep -Seconds 10
       - name: "Docker: pull image"
         if: ${{always()}}
-        run: docker image pull mcr.microsoft.com/windows/nanoserver:ltsc2019
+        run: docker image ls
       - name: "Sleep"
         if: ${{always()}}
         run: Start-Sleep -Seconds 10

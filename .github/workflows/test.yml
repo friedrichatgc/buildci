@@ -13,10 +13,10 @@ jobs:
       - name: "Login to GHCR"
         run: echo "${{secrets.GITHUB_TOKEN}}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
       - name: "retag"
-        run: docker tag debian:12 ghcr.io/mbsimenv/d12:latest
+        run: docker tag debian:12 ghcr.io/friedrichatgc/d12:latest
       - name: "Push Docker image"
         #run: docker push ghcr.io/mbsimenv/build:latest
-        run: docker push ghcr.io/mbsimenv/d12:latest
+        run: docker push ghcr.io/friedrichatgc/d12:latest
 #  testWin:
 #    name: "TestWin"
 #    runs-on: windows-2022

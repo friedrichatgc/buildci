@@ -52,4 +52,4 @@ jobs:
       - name: "test2"
         run: gzip out
       - name: "test3"
-        run: gunzip.exe -c out.gz | docker load
+        run: gzip -d -c out.gz | docker load

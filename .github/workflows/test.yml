@@ -7,27 +7,25 @@ jobs:
     name: "TestLinux"
     runs-on: ubuntu-22.04
     steps:
-#      - name: "Docker: pull image"
-#        run: docker image pull mbsimenv/build:latest
-      - name: "gzip"
-        run: gzip
-      - name: "zstd"
-        run: zstd
-      - name: "7z"
-        run: 7z
-      - name: "bzip2"
-        run: bzip2
+      - name: "Docker: pull image"
+        run: docker image pull mbsimenv/build:latest
+      - name: "Docker: save image"
+        run: docker save mbsimenv/build:latest | gzip -c > ${{github.workspace}}/mbsimenv-build-latest.tar.gz
+      - name: "Cache save: docker image"
+        uses: actions/cache/save@v6
+        with:
+          path: ${{github.workspace}}/mbsimenv-build-latest.tar.gz
+          key: dockerimage-mbsimenv-build-latest
   testWin:
     name: "TestWin"
     runs-on: windows-2022
     steps:
-      - name: "gzip"
-        run: gzip
-      - name: "zstd"
-        run: zstd
-      - name: "7z"
-        run: 7z
-      - name: "bzip2"
-        run: bzip2
-#      - name: "Docker: pull image"
-#        run: docker image pull mbsimenv/buildmsys2ucrt64:latest
+      - name: "Docker: pull image"
+        run: docker image pull mbsimenv/buildmsys2ucrt64:latest
+      - name: "Docker: save image"
+        run: docker save mbsimenv/buildmsys2ucrt64:latest | gzip -c > ${{github.workspace}}/mbsimenv-buildmsys2ucrt64-latest.tar.gz
+      - name: "Cache save: docker image"
+        uses: actions/cache/save@v6
+        with:
+          path: ${{github.workspace}}/mbsimenv-buildmsys2ucrt64-latest.tar.gz
+          key: dockerimage-mbsimenv-buildmsys2ucrt64-latest

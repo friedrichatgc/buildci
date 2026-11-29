@@ -1,26 +1,25 @@
 name: test
 on:
   push:
+  workflow_dispatch:
 jobs:
-  test:
-    name: "Test"
+  testLinux:
+    name: "TestLinux"
+    runs-on: ubuntu-22.04
+    steps:
+      - name: "Docker: pull image"
+        run: docker image pull mbsimenv/build:lastest
+      - name: "Login to GHCR"
+        run: echo "${{secrets.GITHUB_TOKEN}}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: "Push Docker image"
+        run: docker push ghcr.io/build:latest
+  testWin:
+    name: "TestWin"
     runs-on: windows-2022
     steps:
       - name: "Docker: pull image"
-        if: ${{always()}}
-        run: docker image ls
-      - name: "Sleep"
-        if: ${{always()}}
-        run: Start-Sleep -Seconds 10
-      - name: "Docker: pull image"
-        if: ${{always()}}
-        run: docker image ls
-      - name: "Sleep"
-        if: ${{always()}}
-        run: Start-Sleep -Seconds 10
-      - name: "Docker: pull image"
-        if: ${{always()}}
-        run: docker image ls
-      - name: "Sleep"
-        if: ${{always()}}
-        run: Start-Sleep -Seconds 10
+        run: docker image pull mbsimenv/buildmsys2ucrt64:lastest
+      - name: "Login to GHCR"
+        run: echo "${{secrets.GITHUB_TOKEN}}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: "Push Docker image"
+        run: docker push ghcr.io/buildmsys2ucrt64:latest

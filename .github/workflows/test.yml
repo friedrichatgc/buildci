@@ -7,31 +7,27 @@ jobs:
     name: "TestLinux"
     runs-on: ubuntu-22.04
     steps:
-      - name: "Pull Docker image"
-        run: docker image pull ghcr.io/friedrichatgc/build:latest
-      - name: "Run Docker image"
-        run: docker run --entrypoint=echo ghcr.io/friedrichatgc/build:latest
 #      - name: "Docker: pull image"
 #        run: docker image pull mbsimenv/build:latest
-#      - name: "Login to GHCR"
-#        run: echo "${{secrets.GITHUB_TOKEN}}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-#      - name: "retag"
-#        run: docker tag mbsimenv/build:latest ghcr.io/friedrichatgc/build:latest
-#      - name: "Push Docker image"
-#        run: docker push ghcr.io/friedrichatgc/build:latest
+      - name: "gzip"
+        run: gzip
+      - name: "zstd"
+        run: zstd
+      - name: "7z"
+        run: 7z
+      - name: "bzip2"
+        run: bzip2
   testWin:
     name: "TestWin"
     runs-on: windows-2022
     steps:
-      - name: "Pull Docker image"
-        run: docker image pull ghcr.io/friedrichatgc/buildmsys2ucrt64:latest
-      - name: "Run Docker image"
-        run: docker run --entrypoint=echo ghcr.io/friedrichatgc/buildmsys2ucrt64:latest
+      - name: "gzip"
+        run: gzip
+      - name: "zstd"
+        run: zstd
+      - name: "7z"
+        run: 7z
+      - name: "bzip2"
+        run: bzip2
 #      - name: "Docker: pull image"
 #        run: docker image pull mbsimenv/buildmsys2ucrt64:latest
-#      - name: "Login to GHCR"
-#        run: echo "${{secrets.GITHUB_TOKEN}}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-#      - name: "retag"
-#        run: docker tag mbsimenv/buildmsys2ucrt64:latest ghcr.io/friedrichatgc/buildmsys2ucrt64:latest
-#      - name: "Push Docker image"
-#        run: docker push ghcr.io/friedrichatgc/buildmsys2ucrt64:latest

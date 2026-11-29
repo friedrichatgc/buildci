@@ -3,47 +3,53 @@ on:
   push:
   workflow_dispatch:
 jobs:
-  testLinux:
-    name: "TestLinux"
-    runs-on: ubuntu-22.04
-    steps:
-#      - name: "Docker: pull image"
-#        run: docker image pull mbsimenv/build:latest
-#      - name: "Docker: save image"
-#        run: docker save mbsimenv/build:latest | gzip -c > ${{github.workspace}}/mbsimenv-build-latest.tar.gz
-#      - name: "Cache save: docker image"
-#        uses: actions/cache/save@v6
+#  testLinux:
+#    name: "TestLinux"
+#    runs-on: ubuntu-22.04
+#    steps:
+##      - name: "Docker: pull image"
+##        run: docker image pull mbsimenv/build:latest
+##      - name: "Docker: save image"
+##        run: docker save mbsimenv/build:latest | gzip -c > ${{github.workspace}}/mbsimenv-build-latest.tar.gz
+##      - name: "Cache save: docker image"
+##        uses: actions/cache/save@v6
+##        with:
+##          path: ${{github.workspace}}/mbsimenv-build-latest.tar.gz
+##          key: dockerimage-mbsimenv-build-latest
+#      - name: "Cache restore: docker image"
+#        uses: actions/cache/restore@v6
 #        with:
 #          path: ${{github.workspace}}/mbsimenv-build-latest.tar.gz
 #          key: dockerimage-mbsimenv-build-latest
-      - name: "Cache restore: docker image"
-        uses: actions/cache/restore@v6
-        with:
-          path: ${{github.workspace}}/mbsimenv-build-latest.tar.gz
-          key: dockerimage-mbsimenv-build-latest
-      - name: "Docker: load image"
-        run: gunzip -c ${{github.workspace}}/mbsimenv-build-latest.tar.gz | docker load
-      - name: "Docker: run image"
-        run: docker run --entrypoint=echo mbsimenv/build:latest
+#      - name: "Docker: load image"
+#        run: gunzip -c ${{github.workspace}}/mbsimenv-build-latest.tar.gz | docker load
+#      - name: "Docker: run image"
+#        run: docker run --entrypoint=echo mbsimenv/build:latest
   testWin:
     name: "TestWin"
     runs-on: windows-2022
     steps:
-#      - name: "Docker: pull image"
-#        run: docker image pull mbsimenv/buildmsys2ucrt64:latest
-#      - name: "Docker: save image"
-#        run: docker save mbsimenv/buildmsys2ucrt64:latest | gzip -c > ${{github.workspace}}/mbsimenv-buildmsys2ucrt64-latest.tar.gz
-#      - name: "Cache save: docker image"
-#        uses: actions/cache/save@v6
+##      - name: "Docker: pull image"
+##        run: docker image pull mbsimenv/buildmsys2ucrt64:latest
+##      - name: "Docker: save image"
+##        run: docker save mbsimenv/buildmsys2ucrt64:latest | gzip -c > ${{github.workspace}}/mbsimenv-buildmsys2ucrt64-latest.tar.gz
+##      - name: "Cache save: docker image"
+##        uses: actions/cache/save@v6
+##        with:
+##          path: ${{github.workspace}}/mbsimenv-buildmsys2ucrt64-latest.tar.gz
+##          key: dockerimage-mbsimenv-buildmsys2ucrt64-latest
+#      - name: "Cache restore: docker image"
+#        uses: actions/cache/restore@v6
 #        with:
 #          path: ${{github.workspace}}/mbsimenv-buildmsys2ucrt64-latest.tar.gz
 #          key: dockerimage-mbsimenv-buildmsys2ucrt64-latest
-      - name: "Cache restore: docker image"
-        uses: actions/cache/restore@v6
-        with:
-          path: ${{github.workspace}}/mbsimenv-buildmsys2ucrt64-latest.tar.gz
-          key: dockerimage-mbsimenv-buildmsys2ucrt64-latest
-      - name: "Docker: load image"
-        run: gunzip -c ${{github.workspace}}/mbsimenv-buildmsys2ucrt64-latest.tar.gz | docker load
-      - name: "Docker: run image"
-        run: docker run --entrypoint=echo mbsimenv/buildmsys2ucrt64:latest
+#      - name: "Docker: load image"
+#        run: gunzip -c ${{github.workspace}}/mbsimenv-buildmsys2ucrt64-latest.tar.gz | docker load
+#      - name: "Docker: run image"
+#        run: docker run --entrypoint=echo mbsimenv/buildmsys2ucrt64:latest
+      - name: "test1"
+        run: echo sdflkj > out
+      - name: "test2"
+        run: gzip out
+      - name: "test3"
+        run: gunzip -c out.gz | docker load
